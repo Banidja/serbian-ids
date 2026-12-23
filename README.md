@@ -1,6 +1,6 @@
 # serbian-ids
 
-Validate Serbian identification numbers and find out **why** a number is invalid.
+Validate Serbian identification numbers, find out **why** a number is invalid, and generate valid numbers for tests.
 
 - **JMBG**: personal identification number
 - **PIB**: tax identification number
@@ -33,7 +33,7 @@ checkPib("104052136"); // { valid: false, reason: "invalid-checksum" }
 | MB | `checkMb` | `isValidMb` |
 | Bank account | `checkAccount` | `isValidAccount` |
 
-The functions accept any value and never throw. Whitespace around the number is ignored, and `value` holds the cleaned number, ready to be stored.
+These functions accept any value and never throw. Whitespace around the number is ignored, and `value` holds the cleaned number, ready to be stored.
 
 ### JMBG
 
@@ -74,6 +74,35 @@ checkAccount("840-955845-10");
 ```
 
 Accounts can be written with dashes, with or without leading zeros, or as 18 digits.
+
+### Test data
+
+Generate valid numbers for tests, seeds and demos:
+
+```ts
+import {
+  generateAccount,
+  generateJmbg,
+  generateMb,
+  generatePib,
+} from "serbian-ids";
+
+generatePib();
+generateMb();
+
+generateAccount();
+generateAccount({ bankCode: "160" });
+
+generateJmbg();
+generateJmbg({ birthDate: "1990-05-17", gender: "female", regionCode: "71" });
+```
+
+- Every number is a string of digits and passes the matching check in this package.
+- Without options, `generateJmbg` returns a person born between 1940 and 2005 and registered in Serbia.
+- An option that cannot produce a valid number, such as `birthDate: "2001-02-29"`, throws a `RangeError`.
+- For the same numbers on every run, pass your own `random` function that returns a number from 0 to 1, such as a seeded generator.
+
+The numbers are random, so one may match a real person, company or account. Use them only as test data, and never send money or messages based on them.
 
 ## Reasons
 

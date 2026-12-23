@@ -5,6 +5,15 @@ export {
   type AccountResult,
 } from "./account.js";
 export {
+  generateAccount,
+  generateJmbg,
+  generateMb,
+  generatePib,
+  type GenerateAccountOptions,
+  type GenerateJmbgOptions,
+  type GenerateOptions,
+} from "./generate.js";
+export {
   checkJmbg,
   isValidJmbg,
   type JmbgErrorReason,

@@ -9,9 +9,9 @@ export type PibResult =
   | { valid: true; value: string }
   | Failure<PibErrorReason>;
 
-const FIRST_SERIAL_NUMBER = 10000001;
+export const FIRST_SERIAL_NUMBER = 10000001;
 
-function checkDigit(serial: string): number {
+export function checkDigit(serial: string): number {
   let product = 10;
 
   for (const digit of serial) {

@@ -25,7 +25,7 @@ export function readDigits(
   return value;
 }
 
-export function mod11CheckDigit(
+export function mod11Complement(
   digits: string,
   weights: readonly number[]
 ): number {
@@ -33,7 +33,15 @@ export function mod11CheckDigit(
     (total, weight, index) => total + weight * Number(digits[index]),
     0
   );
-  const digit = 11 - (sum % 11);
+
+  return 11 - (sum % 11);
+}
+
+export function mod11CheckDigit(
+  digits: string,
+  weights: readonly number[]
+): number {
+  const digit = mod11Complement(digits, weights);
 
   return digit > 9 ? 0 : digit;
 }

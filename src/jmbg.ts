@@ -27,7 +27,7 @@ export type JmbgResult =
     }
   | Failure<JmbgErrorReason>;
 
-const WEIGHTS = [7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+export const JMBG_WEIGHTS = [7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
 const MAX_UTC_OFFSET_MS = 14 * 60 * 60 * 1000;
 
 function daysInMonth(year: number, month: number): number {
@@ -63,7 +63,7 @@ export function checkJmbg(input: unknown): JmbgResult {
   const region = findRegion(regionCode);
 
   if (!region) return fail("unknown-region");
-  if (mod11CheckDigit(value, WEIGHTS) !== Number(value[12]))
+  if (mod11CheckDigit(value, JMBG_WEIGHTS) !== Number(value[12]))
     return fail("invalid-checksum");
 
   return {

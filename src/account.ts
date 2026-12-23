@@ -16,7 +16,7 @@ export type AccountResult =
     }
   | Failure<AccountErrorReason>;
 
-function controlNumber(digits: string): string {
+export function controlNumber(digits: string): string {
   let remainder = 0;
 
   for (const digit of `${digits}00`)

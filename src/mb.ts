@@ -13,14 +13,14 @@ export type MbErrorReason =
 
 export type MbResult = { valid: true; value: string } | Failure<MbErrorReason>;
 
-const WEIGHTS = [2, 7, 6, 5, 4, 3, 2];
+export const MB_WEIGHTS = [2, 7, 6, 5, 4, 3, 2];
 
 export function checkMb(input: unknown): MbResult {
   const value = readDigits(input, 8);
 
   if (typeof value !== "string") return value;
   if (value.startsWith("0000000")) return fail("out-of-range");
-  if (mod11CheckDigit(value, WEIGHTS) !== Number(value[7]))
+  if (mod11CheckDigit(value, MB_WEIGHTS) !== Number(value[7]))
     return fail("invalid-checksum");
 
   return { valid: true, value };

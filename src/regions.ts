@@ -35,6 +35,10 @@ const SERBIAN_MUNICIPALITIES: Readonly<Record<string, readonly string[]>> = {
   "97": ["Gnjilane", "Kosovska Kamenica", "Vitina"],
 };
 
+export const SERBIAN_REGION_CODES: readonly string[] = Object.keys(
+  SERBIAN_MUNICIPALITIES
+);
+
 function region(country: JmbgCountry | null, foreigner = false): Region {
   return { country, foreigner, municipalities: [] };
 }
